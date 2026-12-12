@@ -1,94 +1,184 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ahmed TV - الزوار الفضائيين</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#07031a;color:#fff;font-family:Arial;text-align:center}
-h1{color:#a3ff3f;font-size:30px;margin:12px 0 4px}
-h2{font-size:18px}
-.sub{color:#ffe600;font-weight:bold;margin:6px}
-input{width:92%;padding:11px;border-radius:18px;border:2px solid #a3ff3f;background:#140b2e;color:#fff;text-align:center;font-size:16px;margin:10px 0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:14px 12px 30px}
-.alien{position:relative;background:radial-gradient(circle at 50% 30%,#b6ff6e,#5ec21a 65%,#2f9e0a);border-radius:50% 50% 48% 48%/52% 52% 48% 48%;aspect-ratio:1/1.05;display:flex;flex-direction:column;align-items:center;padding:10px 8px 6px;box-shadow:0 10px 0 #1a5c00,0 0 20px #7ee32e88;cursor:pointer}
-.forehead b{background:#eaffc4;color:#000;font-size:10px;padding:2px 7px;border-radius:8px}
-.forehead span{display:block;font-size:9px;font-weight:bold;text-shadow:0 1px 2px #000;margin-top:2px}
-.eyes{display:flex;gap:10px;width:100%;margin-top:10px;padding:0 12px}
-.eye{flex:1;background:#000;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;height:78px;display:flex;align-items:center;justify-content:center;overflow:hidden;transform:rotate(-18deg)}
-.eye.r{transform:rotate(18deg)}
-.eye .name{color:#c6ff7a;font-size:13px;font-weight:bold;padding:4px;line-height:1.2}
-.eye .icon{font-size:32px}
-.mouth{width:28px;height:6px;background:#0a2a00;border-radius:0 0 20px 20px;margin:10px auto 4px}
-.explain{background:#0a2a00;color:#d8ffb0;font-size:11px;font-weight:bold;padding:5px 8px;border-radius:10px;line-height:1.3;max-width:92%}
-#gameBox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;align-items:center;justify-content:center;padding:14px}
-#gameBox.show{display:flex}
-.card{background:#140b2e;border:2px solid #a3ff3f;border-radius:20px;padding:16px;max-width:430px;width:100%;text-align:center}
-.card h3{color:#a3ff3f}
-.score{color:#ffe600;font-weight:bold;margin:8px 0}
-.big{font-size:64px;margin:8px}
-.q{font-size:20px;font-weight:bold;margin:8px 0;min-height:28px}
-.opt{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
-.opt button{font-size:22px;padding:14px;border-radius:14px;border:0;background:#fff;font-weight:bold}
-.msg{color:#ffe600;font-weight:bold;min-height:24px}
-.btns{display:flex;gap:8px;justify-content:center;margin-top:10px}
-.btns button{padding:9px 16px;border-radius:14px;border:0;font-weight:bold}
-.next{background:#a3ff3f}
-.again{background:#ffe600}
-.close{background:#ff3b30;color:#fff}
-</style>
-</head>
-<body>
-<h1>👽 الزوار الفضائيين 👽</h1>
-<h2>Ahmed TV - بنك الألعاب</h2>
-<div class="sub">أحمد عبد العزيز</div>
-<input id="q" placeholder="دور على لعبة ...">
-<div class="grid" id="grid"></div>
-<div id="gameBox"><div class="card">
-<h3 id="gTitle"></h3>
-<div class="score" id="gScore"></div>
-<div class="big" id="gTarget"></div>
-<div class="q" id="gQ"></div>
-<div class="opt" id="gOpts"></div>
-<div class="msg" id="gMsg"></div>
-<div class="btns"><button class="next" id="nextBtn" onclick="nextQ()" style="display:none">السؤال اللي بعده ▶</button><button class="again" id="againBtn" onclick="startGame()" style="display:none">العب تاني 🔄</button><button class="close" onclick="document.getElementById('gameBox').classList.remove('show')">اقفل ✖</button></div>
-</div></div>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="logo.png"><meta name="theme-color" content="#07031A"><title>بنك الالعاب - الزوار الفضائيين - Ahmed TV</title><style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{overflow-x:hidden!important;max-width:100vw!important;width:100%!important}
+body{background:#07031A;font-family:system-ui;color:#fff}
+#splash{position:fixed;inset:0;width:100vw;max-width:100vw;overflow:hidden;background:#07031A;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;text-align:center;padding:14px}
+#splash img{width:90px;height:90px;max-width:80vw;border-radius:50%;border:4px solid #A3FF3F;box-shadow:0 0 30px #A3FF3F}
+#splash h1{color:#A3FF3F;font-size:7vh;font-weight:900}
+#splash h2{color:#fff;font-size:5vh;font-weight:900}
+#splash h3{color:#FFE600;font-size:6vh;font-weight:900}
+#splash .alien-big{font-size:70px}
+#splash .theme{color:#fff;font-size:4vh;font-weight:900}
+.banner-wrap{margin:10px auto;max-width:calc(100vw - 20px);box-sizing:border-box;border:3px solid #A3FF3F;border-radius:24px;overflow:hidden;box-shadow:0 0 25px rgba(163,255,63,.6)}
+.banner-wrap img{width:100%;max-width:100%;height:auto;display:block}
+.alien-header{text-align:center;padding:10px;max-width:100vw}
+.alien-header .planets{font-size:42px;letter-spacing:8px}
+.alien-header h1{color:#A3FF3F;font-size:40px;font-weight:900}
+.alien-header h2{color:#fff;font-size:26px;font-weight:900}
+.gold-strip{background:linear-gradient(90deg,#A3FF3F,#FFE600,#A3FF3F);color:#07031A;font-size:20px;font-weight:900;text-align:center;padding:8px;border-radius:20px;margin:10px;max-width:calc(100vw - 20px);box-sizing:border-box}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:14px;max-width:100vw;overflow:hidden;box-sizing:border-box}
+.alien-card{min-width:0;max-width:100%;background:#2F9E0A;border-radius:50% 50% 48% 48%/52% 52% 48% 48%;aspect-ratio:1/1.25;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;text-decoration:none;color:#fff}
+.alien-card .forehead{font-size:9px;font-weight:900;background:#EAFFC4;color:#000;padding:2px 6px;border-radius:8px;margin-bottom:6px;max-width:100%}
+.alien-card .eyes{display:flex;gap:6px;width:100%}
+.alien-card .eye{flex:1;min-width:0;background:#000;border-radius:50%;height:64px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:4px}
+.alien-card .eye span{color:#C6FF7A;font-size:11px;font-weight:900;line-height:1.3;word-break:break-word}
+.alien-card .eye .ic{font-size:28px}
+.alien-card p{font-size:11px;font-weight:900;line-height:1.4;margin-top:8px;padding:0 4px;color:#fff;word-break:break-word}
+</style></head><body>
+<div id="splash" onclick="enterSite()"><div class="alien-big">👽</div><img src="logo.png"><h1>Ahmed TV</h1><h2>أحمد عبدالعزيز</h2><h3>مرحبا بك فى</h3><h3>بنك الألعاب</h3><div class="theme">الزوار الفضائيين</div></div>
+<div class="banner-wrap"><img src="banner.jpg" alt="بنك الألعاب - الزوار الفضائيين"></div>
+<div class="alien-header"><div class="planets">👽 🛸 🌟 👽</div><h1>مرحبا بك فى</h1><h2>بنك الألعاب</h2><h2>👽 الزوار الفضائيين 👽</h2></div>
+<div class="gold-strip">أحمد عبدالعزيز - Ahmed TV</div>
+<div class="grid"><a class="alien-card" href="games/flags/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>خمن علم الدولة</span></div><div class="eye"><span class="ic">🌍🌎🌏</span></div></div><p>اعرف الدول من أعلامها</p></a>
+<a class="alien-card" href="games/city/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>بناء المدينة</span></div><div class="eye"><span class="ic">🏬🏘️🏙️🏢</span></div></div><p>انت العمدة! ابني 6 مباني وكبر مدينتك!</p></a>
+<a class="alien-card" href="games/saher/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الساحر</span></div><div class="eye"><span class="ic">🧙🪄🎩</span></div></div><p>الأرنب مستخبي في أنهي قبعة؟ ركز وخمن صح!</p></a>
+<a class="alien-card" href="games/sky-flags/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>أعلام من السماء</span></div><div class="eye"><span class="ic">🇪🇬🇺🇸🇧🇷🇫🇷🇩🇪🇬🇧🇮🇹🇰🇷</span></div></div><p>اضغط على الأعلام بسرعة!</p></a>
+<a class="alien-card" href="games/virus-doctor/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>أحمد دكتور الفيروسات</span></div><div class="eye"><span class="ic">🦠</span></div></div><p>عالج العيانين قبل الفيروس!</p></a>
+<a class="alien-card" href="games/mohaqiq/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة المحقق</span></div><div class="eye"><span class="ic">🕵️🔦👮‍♀️</span></div></div><p>جريمة حصلت! اجمع الأدلة واعرف مين المجرم!</p></a>
+<a class="alien-card" href="games/pyramid-big/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>بناء الهرم الكبير</span></div><div class="eye"><span class="ic">◬◬◬</span></div></div><p>نزل الحجر صح - وابني الهرم كله!</p></a>
+<a class="alien-card" href="games/kon-kelma/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>كون الكلمة</span></div><div class="eye"><span class="ic">✍️كلمة</span></div></div><p>رتب الحروف وكون الكلمة الصح! أكتر من 200 كلمة!</p></a>
+<a class="alien-card" href="games/makhba/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة المخبأ</span></div><div class="eye"><span class="ic">👨‍👦🏃‍♂️🚪</span></div></div><p>أحمد مستخبي فين؟ دور عليه في 6 أبواب قبل الوقت!</p></a>
+<a class="alien-card" href="games/hazar-beit/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>حزر فزر الحاجات في البيت</span></div><div class="eye"><span class="ic">🏠</span></div></div><p>ايه هو؟ شوف الاستخدام واحزر الحاجة - 100 حاجة</p></a>
+<a class="alien-card" href="games/mizan/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الميزان</span></div><div class="eye"><span class="ic">⚖️</span></div></div><p>فكر - انهي كفة أتقل؟ - 100 سؤال - 10 مراحل!</p></a>
+<a class="alien-card" href="games/memory/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الذاكرة</span></div><div class="eye"><span class="ic">💡⁉️</span></div></div><p>قلّب الكروت وطابق الأزواج</p></a>
+<a class="alien-card" href="games/chess-pro/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>شطرنج الأبطال</span></div><div class="eye"><span class="ic">♔♚♕♛♖♜</span></div></div><p>العب شطرنج الأبطال ضد الكمبيوتر - واكسب!</p></a>
+<a class="alien-card" href="games/yoyo-hazem/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة يويو وحازم</span></div><div class="eye"><span class="ic">🧒🧒</span></div></div><p>لعبة تحدي بين يويو وحازم</p></a>
+<a class="alien-card" href="games/monster/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>مطاردة الوحش</span></div><div class="eye"><span class="ic">🐲🏃</span></div></div><p>اهرب من الوحش واجمع الجواهر - 10 مراحل!</p></a>
+<a class="alien-card" href="games/tager/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة التاجر</span></div><div class="eye"><span class="ic">💰💵🛒</span></div></div><p>اشتري رخيص وبيع غالي! جمع فلوس أكتر في 60 ثانية!</p></a>
+<a class="alien-card" href="games/billiard/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>البلياردو</span></div><div class="eye"><span class="ic">➄➅🎱➆➈</span></div></div><p>بلياردو الأبطال - دخل الكور بأقل ضربات!</p></a>
+<a class="alien-card" href="games/iq/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>تحدي الذكاء</span></div><div class="eye"><span class="ic">🧐🤔🤨</span></div></div><p>200 سؤال من غير تكرار!</p></a>
+<a class="alien-card" href="games/hazar-riyada/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>حزر فزر الرياضات</span></div><div class="eye"><span class="ic">🏆⚽</span></div></div><p>شوف الأدوات واحزر الرياضة - 100 رياضة مختلفة</p></a>
+<a class="alien-card" href="games/castle/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>مغامرة القلعة</span></div><div class="eye"><span class="ic">🏰🤴</span></div></div><p>نط ولم المفاتيح وادخل القلعة!</p></a>
+<a class="alien-card" href="games/lucky/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>حظك اليوم</span></div><div class="eye"><span class="ic">🎡💰⭐</span></div></div><p>لف عجلة الحظ واكتشف بختك</p></a>
+<a class="alien-card" href="games/bowling/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>البولينج</span></div><div class="eye"><span class="ic">🎳</span></div></div><p>وقّع كل القوارير واكسب!</p></a>
+<a class="alien-card" href="games/scientists/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>تاريخ العلماء في العالم</span></div><div class="eye"><span class="ic">🔬</span></div></div><p>رحلة عبر عقول العظماء!</p></a>
+<a class="alien-card" href="games/mostashfa/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة المستشفى</span></div><div class="eye"><span class="ic">🏥</span></div></div><p>انت الدكتور! اقرا الأعراض وعالج 12 مريض!</p></a>
+<a class="alien-card" href="games/kanz/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الكنز</span></div><div class="eye"><span class="ic">🗺️</span></div></div><p>دور على الكنز في 9 صناديق! خلي بالك من الوحش!</p></a>
+<a class="alien-card" href="games/egypt-stars/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>نجوم مصر 80</span></div><div class="eye"><span class="ic">👟⚽</span></div></div><p>حلل شخصية اللاعب وخمن مين هو!</p></a>
+<a class="alien-card" href="games/space/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>صواريخ</span></div><div class="eye"><span class="ic">🚀</span></div></div><p>اضرب النيازك واجمع النجوم!</p></a>
+<a class="alien-card" href="games/1001-nights/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>فوازير ألف ليلة وليلة</span></div><div class="eye"><span class="ic">🪄🌙🧞</span></div></div><p>30 فزورة عن عالم الخيال!</p></a>
+<a class="alien-card" href="games/ramadan-fouad/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>فوازير عم فؤاد</span></div><div class="eye"><span class="ic">🌙🐱🦜</span></div></div><p>30 فزورة عن الحيوانات والطيور!</p></a>
+<a class="alien-card" href="games/ramadan-abdo/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>فوازير جدو عبدو</span></div><div class="eye"><span class="ic">🌙🍎🍇🍓</span></div></div><p>30 فزورة عن الفواكه والخضروات!</p></a>
+<a class="alien-card" href="games/fatouta-movies/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>فوازير فطوطة - أفلام وممثلين</span></div><div class="eye"><span class="ic">🎭🎬🌙</span></div></div><p>30 فزورة سينمائية!</p></a>
+<a class="alien-card" href="games/ramadan-nelly/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>فوازير رمضان - نيلي</span></div><div class="eye"><span class="ic">🎁🌙</span></div></div><p>30 فزورة جديدة!</p></a>
+<a class="alien-card" href="games/ramadan-quiz/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>فوازير رمضان - شيريهان</span></div><div class="eye"><span class="ic">⭐🌙</span></div></div><p>30 فزورة رمضانية!</p></a>
+<a class="alien-card" href="games/matam/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة المطعم</span></div><div class="eye"><span class="ic">👨‍🍳🍔🏠</span></div></div><p>انت الشيف! جهز طلب الزبون بسرعة قبل الوقت!</p></a>
+<a class="alien-card" href="games/proverbs/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>فوازير الأمثال الشعبية</span></div><div class="eye"><span class="ic">🗣️📜🌙</span></div></div><p>30 مثل شعبي شهير!</p></a>
+<a class="alien-card" href="games/logos/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>خمن الشعار</span></div><div class="eye"><span class="ic">🏅🏆❓🏷️</span></div></div><p>اعرف النادي من علمه ومواصفاته!</p></a>
+<a class="alien-card" href="games/jari-sahara/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الجري - مغامرة الصحراء</span></div><div class="eye"><span class="ic">🏃🌵🏜️</span></div></div><p>اجري في الصحراء ونط من الصبار واجمع العملات الذهبية!</p></a>
+<a class="alien-card" href="games/cards/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>الكوتشينة</span></div><div class="eye"><span class="ic">🂠🃁🃏🃑🂮</span></div></div><p>طابق الأزواج! افتح كرتين وطابق نفس الرقم واللون!</p></a>
+<a class="alien-card" href="games/football-stars/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>مشاهير الكرة</span></div><div class="eye"><span class="ic">⚽🏆👑</span></div></div><p>اكشف الصورة وخمن اللاعب!</p></a>
+<a class="alien-card" href="games/runner-pro/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>جري الأبطال</span></div><div class="eye"><span class="ic">🏃🏃‍♀️🏃‍♂️🏃</span></div></div><p>اجري ونط من الحواجز واجمع العملات!</p></a>
+<a class="alien-card" href="games/lifeguard/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>أحمد المنقذ</span></div><div class="eye"><span class="ic">🏊</span></div></div><p>ارمي العوامة وانقذ اللي بيغرق!</p></a>
+<a class="alien-card" href="games/travel-wheel/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>عجلة السفر</span></div><div class="eye"><span class="ic">✈️🧳🎡</span></div></div><p>اكتشف وجهتك المستقبلية!</p></a>
+<a class="alien-card" href="games/binaa/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة البناء</span></div><div class="eye"><span class="ic">🏗️</span></div></div><p>حرك الرافعة وظبط الحبل وابني أعلى برج - 3 مراحل</p></a>
+<a class="alien-card" href="games/physics/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الفيزياء</span></div><div class="eye"><span class="ic">⚡⚛️🔬🧲</span></div></div><p>تحدي الفيزياء • من نيوتن لأينشتاين!</p></a>
+<a class="alien-card" href="games/biology/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الأحياء</span></div><div class="eye"><span class="ic">🦠🧬🍃</span></div></div><p>تحدي الأحياء • من دارون لمندل!</p></a>
+<a class="alien-card" href="games/chemistry/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الكيمياء</span></div><div class="eye"><span class="ic">🌡️🧪⚗️</span></div></div><p>تحدي الكيمياء • من جابر بن حيان لمندليف!</p></a>
+<a class="alien-card" href="games/math/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الرياضيات</span></div><div class="eye"><span class="ic">➕➖✖️➗</span></div></div><p>تحدي الرياضيات • من الخوارزمي لفيثاغورس!</p></a>
+<a class="alien-card" href="games/history/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة التاريخ</span></div><div class="eye"><span class="ic">🏛️📜🏺</span></div></div><p>تحدي التاريخ • تاريخ مصر السهل!</p></a>
+<a class="alien-card" href="games/geography/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الجغرافيا</span></div><div class="eye"><span class="ic">🌐</span></div></div><p>تحدي الجغرافيا • عواصم ودول وبحار!</p></a>
+<a class="alien-card" href="games/geometry/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الهندسة</span></div><div class="eye"><span class="ic">📐</span></div></div><p>تحدي الهندسة • أشكال وزوايا ومساحات!</p></a>
+<a class="alien-card" href="games/universe/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة</span></div><div class="eye"><span class="ic">🌌</span></div></div><p>تحدي • فضاء وكواكب ونجوم!</p></a>
+<a class="alien-card" href="games/autobus/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>أتوبيس كومبليت</span></div><div class="eye"><span class="ic">🚌</span></div></div><p>اكتب إجابة تبدأ بالحرف!</p></a>
+<a class="alien-card" href="games/pingpong/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>بينج بونج</span></div><div class="eye"><span class="ic">🏓</span></div></div><p>اكسب الكمبيوتر في بينج بونج!</p></a>
+<a class="alien-card" href="games/predict-card/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>توقع الكارت</span></div><div class="eye"><span class="ic">🃏</span></div></div><p>هل الكارت القادم أعلى أم أقل؟ توقع صح واكسب النقطة!</p></a>
+<a class="alien-card" href="games/volcano/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>الهروب من البركان</span></div><div class="eye"><span class="ic">🌋</span></div></div><p>اهرب من الحمم واجمع النجوم!</p></a>
+<a class="alien-card" href="games/hazar-mihan/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>حزر فزر المهن</span></div><div class="eye"><span class="ic">🎤💼🛠️🩺</span></div></div><p>شوف الأدوات واحزر المهنة - 100 مهنة مختلفة</p></a>
+<a class="alien-card" href="games/neshan/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة النيشان</span></div><div class="eye"><span class="ic">🎯🏆🎯🎯</span></div></div><p>صوّب ونشّن صح!</p></a>
+<a class="alien-card" href="games/cooking-women/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الطبيخ للسيدات</span></div><div class="eye"><span class="ic">👩‍🍳👩‍🍳🍲👩‍🍳</span></div></div><p>تحدي الطبيخ • أكلات مصرية وحلويات!</p></a>
+<a class="alien-card" href="games/ludo/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>اللودو</span></div><div class="eye"><span class="ic">🎲</span></div></div><p>لعبة العيلة - وصل للنهاية الأول واكسب!</p></a>
+<a class="alien-card" href="games/flappy/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الطائر</span></div><div class="eye"><span class="ic">🐦</span></div></div><p>طير بين الأنابيب!</p></a>
+<a class="alien-card" href="games/fruit/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>تقطيع الفواكه</span></div><div class="eye"><span class="ic">🍉💣🥝</span></div></div><p>قطّع الفاكهة اللي بتطير - اوعى القنبلة!</p></a>
+<a class="alien-card" href="games/hazar-madrasa/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>حزر فزر أي حاجة في المدرسة</span></div><div class="eye"><span class="ic">🏫</span></div></div><p>ايه هو؟ شوف الصورة والأدوات واحزر - 100 حاجة</p></a>
+<a class="alien-card" href="games/breakout/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>تكسير الطوب</span></div><div class="eye"><span class="ic">🧱</span></div></div><p>كسر كل الطوب بالمضرب!</p></a>
+<a class="alien-card" href="games/xo/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة X-O</span></div><div class="eye"><span class="ic">❌⭕</span></div></div><p>تحدى الكمبيوتر!</p></a>
+<a class="alien-card" href="games/domino/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>الدومينو</span></div><div class="eye"><span class="ic">🁫🁫🎴🁫🁫</span></div></div><p>أشهر لعبة قهاوي في مصر - العب ضد الكمبيوتر!</p></a>
+<a class="alien-card" href="games/boxing/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الملاكمة</span></div><div class="eye"><span class="ic">🥊👊💪🤜</span></div></div><p>أحمد ضد الكمبيوتر - اضرب واكسب!</p></a>
+<a class="alien-card" href="games/spot-diff/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>الفرق بين الصورتين</span></div><div class="eye"><span class="ic">🕵️‍♀️🖼️↔️🖼️</span></div></div><p>ركز واكتشف الاختلافات!</p></a>
+<a class="alien-card" href="games/slot/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>ماكينة الحظ</span></div><div class="eye"><span class="ic">🎰</span></div></div><p>لف وجرب حظك واكسب الجايزة!</p></a>
+<a class="alien-card" href="games/pizza/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة البيتزا</span></div><div class="eye"><span class="ic">🍕</span></div></div><p>اعمل البيتزا بسرعة قبل ما الزبون يمشي!</p></a>
+<a class="alien-card" href="games/snakes-ladders/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>السلم والثعبان</span></div><div class="eye"><span class="ic">🪜🐍</span></div></div><p>العب ووصل للـ 100!</p></a>
+<a class="alien-card" href="games/puzzle/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة البازل</span></div><div class="eye"><span class="ic">🧩</span></div></div><p>رتب الأرقام من 1 لـ 8!</p></a>
+<a class="alien-card" href="games/penalty/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>ركلات الترجيح</span></div><div class="eye"><span class="ic">⚽</span></div></div><p>سجل 5 أهداف!</p></a>
+<a class="alien-card" href="games/basketball/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>رمي السلة</span></div><div class="eye"><span class="ic">🏀</span></div></div><p>سجل أكتر عدد من الأهداف!</p></a>
+<a class="alien-card" href="games/jari-neon/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>الجري والقفز</span></div><div class="eye"><span class="ic">🤸🏃‍♂️🤾🤸‍♂️</span></div></div><p>اجري في مدينة النيون واقفز فوق الحواجز</p></a>
+<a class="alien-card" href="games/hazar-aklat/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>حزر فزر الأكلات</span></div><div class="eye"><span class="ic">🍽️</span></div></div><p>ايه هو؟ شوف المكونات واحزر الأكلة - 100 أكلة</p></a>
+<a class="alien-card" href="games/target/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>التصويب على الأعداء</span></div><div class="eye"><span class="ic">🏹🎯🏹</span></div></div><p>دوس على البالونات!</p></a>
+<a class="alien-card" href="games/coloring/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>تلوين الأشكال</span></div><div class="eye"><span class="ic">🖌️🎨🖍️</span></div></div><p>لون الرسمة بألوانك!</p></a>
+<a class="alien-card" href="games/memory-numbers/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>ذاكرة الأرقام</span></div><div class="eye"><span class="ic">1️⃣2️⃣3️⃣4️⃣</span></div></div><p>اختبر قوة ذاكرتك!</p></a>
+<a class="alien-card" href="games/war-cards/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>حرب الكوتشينة</span></div><div class="eye"><span class="ic">♤♡♢♧</span></div></div><p>أنت ضد الكمبيوتر! الكارت الأعلى بيكسب النقطة!</p></a>
+<a class="alien-card" href="games/burger/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>تحضير البرجر</span></div><div class="eye"><span class="ic">🍔</span></div></div><p>جهز البرجر بالترتيب!</p></a>
+<a class="alien-card" href="games/planets/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>ترتيب الكواكب</span></div><div class="eye"><span class="ic">☀️🔴🟠🪐</span></div></div><p>رتب الكواكب من الشمس!</p></a>
+<a class="alien-card" href="games/astronaut/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>أحمد رائد</span></div><div class="eye"><span class="ic">👨‍🚀</span></div></div><p>انقذ رواد واضرب الكائن الفضائي!</p></a>
+<a class="alien-card" href="games/sliding-puzzle/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>تجميع الصورة</span></div><div class="eye"><span class="ic">🖼️</span></div></div><p>رتب الصور الفنية!</p></a>
+<a class="alien-card" href="games/dino-ball/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>الديناصور المتكور</span></div><div class="eye"><span class="ic">🦖⚽</span></div></div><p>ديناصور كورة بيلم البيض الملون وبيهرب من الديناصور الكبير!</p></a>
+<a class="alien-card" href="games/build-house/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>بناء منزل</span></div><div class="eye"><span class="ic">🏠</span></div></div><p>ابنِ أطول منزل!</p></a>
+<a class="alien-card" href="games/fishing/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>صيد السمك</span></div><div class="eye"><span class="ic">🎣🐟🐠</span></div></div><p>اصطاد أكتر سمك!</p></a>
+<a class="alien-card" href="games/speed-tap/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>اختبر سرعتك</span></div><div class="eye"><span class="ic">⚡</span></div></div><p>دوس أسرع عدد من المرات!</p></a>
+<a class="alien-card" href="games/chess/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الشطرنج</span></div><div class="eye"><span class="ic">♟️♞♜♛♚</span></div></div><p>العب مع صاحبك!</p></a>
+<a class="alien-card" href="games/cooking/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الطبخ</span></div><div class="eye"><span class="ic">🍳</span></div></div><p>جهز الأطباق بالترتيب!</p></a>
+<a class="alien-card" href="games/moto-racer/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الموتوسيكلات</span></div><div class="eye"><span class="ic">🏁🏍️🏍️🏍️</span></div></div><p>تفادى العربيات!</p></a>
+<a class="alien-card" href="games/helicopter/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الهليكوبتر</span></div><div class="eye"><span class="ic">🚁🔥🚁🚁</span></div></div><p>طير وتفادى العقبات!</p></a>
+<a class="alien-card" href="games/wrestling/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة المصارعة</span></div><div class="eye"><span class="ic">🤼👹💪</span></div></div><p>أحمد ضد الوحش - اصارع واكسب!</p></a>
+<a class="alien-card" href="games/mines/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>الألغام</span></div><div class="eye"><span class="ic">🧨💣💣🔥</span></div></div><p>فجر الألغام من غير ما تنفجر!</p></a>
+<a class="alien-card" href="games/ghost/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>صائد الأشباح</span></div><div class="eye"><span class="ic">👻</span></div></div><p>اصطاد الأشباح قبل ما تختفي - وابعد عن القنابل!</p></a>
+<a class="alien-card" href="games/balloons/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>فرقعة البالونات</span></div><div class="eye"><span class="ic">🎈🎈🎈🎈</span></div></div><p>فرقع أكتر بالونات!</p></a>
+<a class="alien-card" href="games/categories/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الفئات</span></div><div class="eye"><span class="ic">📝</span></div></div><p>اكتب إجابة تبدأ بالحرف!</p></a>
+<a class="alien-card" href="games/tetris/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>التتريس</span></div><div class="eye"><span class="ic">🅃🅻🟦</span></div></div><p>رص المكعبات واملى سطر كامل - واكسب!</p></a>
+<a class="alien-card" href="games/maze/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة المتاهة</span></div><div class="eye"><span class="ic">🔲🌀🎮</span></div></div><p>اطلع من المتاهة بسرعة قبل ما الوقت يخلص!</p></a>
+<a class="alien-card" href="games/hazar-arabiyat/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>حزر فزر العربيات</span></div><div class="eye"><span class="ic">🚘</span></div></div><p>ايه هي؟ شوف وش العربية والمواصفات واحزرها - 100 عربية</p></a>
+<a class="alien-card" href="games/cats-memory/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>ذاكرة القطط</span></div><div class="eye"><span class="ic">🐱❓🐱🐱</span></div></div><p>طابق القطط!</p></a>
+<a class="alien-card" href="games/diver/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>الغواص</span></div><div class="eye"><span class="ic">🤿🦈🤿🐳</span></div></div><p>اجمع اللولي وابعد عن القرش - 20 مرحلة!</p></a>
+<a class="alien-card" href="games/animals/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>خمن الحيوان</span></div><div class="eye"><span class="ic">🦁🐯🐘❓</span></div></div><p>اسمع الصوت وخمن!</p></a>
+<a class="alien-card" href="games/war/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة حرب</span></div><div class="eye"><span class="ic">🪖🛡️💣</span></div></div><p>دمر الأعداء!</p></a>
+<a class="alien-card" href="games/hazar-adawat/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>حزر فزر الأدوات</span></div><div class="eye"><span class="ic">🪒🧰✂️🪛</span></div></div><p>ايه هو؟ شوف الاستخدام واحزر الأداة - 100 أداة</p></a>
+<a class="alien-card" href="games/candy-basket/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>سلة الحلوى</span></div><div class="eye"><span class="ic">🧺</span></div></div><p>حرك السلة ولم الحلوى!</p></a>
+<a class="alien-card" href="games/cheese-runner/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>الفأر والجبنة</span></div><div class="eye"><span class="ic">🐭🐀🧀🐀</span></div></div><p>اجمع الجبنة وابعد عن القطط!</p></a>
+<a class="alien-card" href="games/farm/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>مزرعة أحمد</span></div><div class="eye"><span class="ic">🌾</span></div></div><p>ازرع واسقي واحصد واطرد الغراب!</p></a>
+<a class="alien-card" href="games/tawla/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>الطاولة</span></div><div class="eye"><span class="ic">🎲🎲</span></div></div><p>أشهر لعبة في مصر - العب ضد الكمبيوتر!</p></a>
+<a class="alien-card" href="games/hazar-hayawanat/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>حزر فزر الحيوانات</span></div><div class="eye"><span class="ic">🦁🦓🐘🦌</span></div></div><p>ايه هو؟ شوف الصورة والأدوات واحزر الحيوان - 100 حيوان</p></a>
+<a class="alien-card" href="games/womens-health/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة صحة المرأة</span></div><div class="eye"><span class="ic">👩💗🩺👩</span></div></div><p>تحدي صحة المرأة • تغذية ووقاية وصحة عامة!</p></a>
+<a class="alien-card" href="games/hazar-dowal/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>حزر فزر الدول</span></div><div class="eye"><span class="ic">❓🇪🇬🌍❓</span></div></div><p>ايه هي؟ شوف العلم والمواصفات واحزر الدولة - 100 دولة</p></a>
+<a class="alien-card" href="games/earth/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لف الكوكب</span></div><div class="eye"><span class="ic">🌍↻</span></div></div><p>لف الأرض واجمع النجوم وابعد عن النيازك - 10 مراحل!</p></a>
+<a class="alien-card" href="games/kanz-fara3na/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>كنز الفراعنة</span></div><div class="eye"><span class="ic">☥⚰️💎𓂀</span></div></div><p>احفر 3 مرات - ودور على 50 رمز فرعوني!</p></a>
+<a class="alien-card" href="games/pharaohs/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>أسئلة الفراعنة</span></div><div class="eye"><span class="ic">𓆣𓋹𓁛𓀀𓅓𓇋</span></div></div><p>100 سؤال عن الحضارة الفرعونية!</p></a>
+<a class="alien-card" href="games/pyramid-target/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>بناء الهرم</span></div><div class="eye"><span class="ic">▲▲▲</span></div></div><p>نزل الحجر جوه المربع وابني هرم بجد!</p></a>
+<a class="alien-card" href="games/logo-hero/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>أحمد بطل خارق</span></div><div class="eye"><span class="ic">🦸</span></div></div><p>انقذ الناس قبل الوحش!</p></a>
+<a class="alien-card" href="games/countries/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الدول</span></div><div class="eye"><span class="ic">🗺️🌐🧭📍</span></div></div><p>780 سؤال • العاصمة والعملة والقارة والشهرة</p></a>
+<a class="alien-card" href="games/ahmed-cars/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة عربيات أحمد</span></div><div class="eye"><span class="ic">🚙🏎️🚕</span></div></div><p>اهرب من العربيات واجمع النجوم والبنزين!</p></a>
+<a class="alien-card" href="games/ahmed-run/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الجري والمغامرة</span></div><div class="eye"><span class="ic">🏃‍♂️🏁</span></div></div><p>اجري على مهلك ولم العملات!</p></a>
+<a class="alien-card" href="games/minecraft/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة البناء والتكسير</span></div><div class="eye"><span class="ic">🧱</span></div></div><p>اكسر وابني عالمك بنفسك!</p></a>
+<a class="alien-card" href="games/huroof/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الحروف الطايرة</span></div><div class="eye"><span class="ic">أ ب ت</span></div></div><p>الحرف بيطير فوق - دوس على الصورة اللي بتبدأ بيه</p></a>
+<a class="alien-card" href="games/train/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>سباق القطار</span></div><div class="eye"><span class="ic">🚂</span></div></div><p>سوق القطر وعدي بين القطرات ولم النجوم!</p></a>
+<a class="alien-card" href="games/ramadan/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة رمضان</span></div><div class="eye"><span class="ic">🏮🌙</span></div></div><p>أحمد عبدالعزيز • رمضان كريم</p></a>
+<a class="alien-card" href="games/car-chase/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>مطاردة العربيات</span></div><div class="eye"><span class="ic">🚌🚚🚑🚓</span></div></div><p>اهرب من العربيات ولم الفلوس ودوس بنزين!</p></a>
+<a class="alien-card" href="games/piano/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة البيانو</span></div><div class="eye"><span class="ic">🎹</span></div></div><p>اعزف كل النوتات والأغاني!</p></a>
+<a class="alien-card" href="games/eye-test/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>اختبر نظرك</span></div><div class="eye"><span class="ic">🕶️🔍👀</span></div></div><p>لاقي المختلف قبل الوقت ما يخلص!</p></a>
+<a class="alien-card" href="games/foods/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الأكلات</span></div><div class="eye"><span class="ic">🥘🍲🍛</span></div></div><p>200 سؤال • 40 أكلة مصرية • البلد والمكون والوجبة</p></a>
+<a class="alien-card" href="games/candy/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الحلوى</span></div><div class="eye"><span class="ic">🍬</span></div></div><p>وصل 3 زي بعض • 30 حركة!</p></a>
+<a class="alien-card" href="games/colors-shapes/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الألوان والأشكال</span></div><div class="eye"><span class="ic">🔻🔸🎨✨</span></div></div><p>200 سؤال • ألوان وخلط وأشكال!</p></a>
+<a class="alien-card" href="games/letters-words/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الحروف والكلمات</span></div><div class="eye"><span class="ic">🔤✏️</span></div></div><p>200 سؤال • حروف وكلمات ومعاني!</p></a>
+<a class="alien-card" href="games/professions/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة المهن</span></div><div class="eye"><span class="ic">👨‍⚕️👨‍🌾👨‍🔧👮‍♂️</span></div></div><p>200 سؤال • الأداة والمكان والمهمة</p></a>
+<a class="alien-card" href="games/car3d/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>سباق السيارات</span></div><div class="eye"><span class="ic">🏁🏎️🚗🏁</span></div></div><p>تفادى العربيات وسوق بسرعة!</p></a>
+<a class="alien-card" href="games/cars/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الخبرة في العربيات</span></div><div class="eye"><span class="ic">🚗🚗🔧</span></div></div><p>200 سؤال • البلد والموديل والشعار</p></a>
+<a class="alien-card" href="games/sudoku/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة السودوكو</span></div><div class="eye"><span class="ic">🔢</span></div></div><p>3 مراحل • سهلة ومتوسطة وصعبة • رتب الأرقام وخلص الجدول</p></a>
+<a class="alien-card" href="games/zakaa-300/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الذكاء</span></div><div class="eye"><span class="ic">🧐💡</span></div></div><p>300 سؤال ذكاء • أرقام وألغاز وأشكال وكلمات</p></a>
+<a class="alien-card" href="games/doctor/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة كلام في الطب</span></div><div class="eye"><span class="ic">🩺👨‍⚕️💉💊</span></div></div><p>اتعلم كلام الدكاترة واكسب ⭐</p></a>
+<a class="alien-card" href="games/world-peace/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة السلام العالمي</span></div><div class="eye"><span class="ic">🤝🌍🕊️</span></div></div><p>100 سؤال عن السلام بين الشعوب • حمامة وسلام وتعايش!</p></a>
+<a class="alien-card" href="games/peace-wheel/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>عجلة السلام العالمي</span></div><div class="eye"><span class="ic">🎡🤝🌍🕊️</span></div></div><p>لف العجلة واكتشف رسالتك للسلام والمحبة!</p></a>
+<a class="alien-card" href="games/peace-dove/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>حمام السلام</span></div><div class="eye"><span class="ic">🕊️🌿🕊️</span></div></div><p>اضغط على الحمام اللي بيطير • كل حمامة = +10 نقاط • 60 ثانية!</p></a>
+<a class="alien-card" href="games/snake/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الثعبان</span></div><div class="eye"><span class="ic">🐍🍎</span></div></div><p>كل تفاحة بتطول الثعبان وتزود النقاط</p></a>
+<a class="alien-card" href="games/music/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>لعبة الموسيقى</span></div><div class="eye"><span class="ic">🎶🎵🎼🎸</span></div></div><p>دوس على النوتة في وقتها • بيانو حقيقي • كومبو 🔥</p></a>
+<a class="alien-card" href="games/ahly/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>النادي الأهلي</span></div><div class="eye"><span class="ic">🦅🔴</span></div></div><p>300 سؤال • الجدد والأساطير • الأهلي فوق الجميع</p></a>
+<a class="alien-card" href="games/zamalek/index.html"><div class="forehead">أحمد عبدالعزيز - Ahmed TV</div><div class="eyes"><div class="eye"><span>نادي الزمالك</span></div><div class="eye"><span class="ic">🏹⚪</span></div></div><p>300 سؤال • الجدد والأساطير • مدرسة الفن والهندسة</p></a>
+</div>
 <script>
-var cats=[
-{name:"الحروف",icon:"🔤",explain:"اختار الحرف الصح اللي شبه اللي فوق",pool:[["أ","ب","ت","ث"],["ا","ب","ت","ج"],["خ","ح","ج","ع"],["م","ن","ل","ك"],["س","ش","ص","ض"]]},
-{name:"الأرقام",icon:"🔢",explain:"عد ودوس على الرقم الصح",pool:[["1","2","3","4"],["5","6","7","8"],["9","8","7","6"],["2","4","6","8"],["10","9","8","7"]]},
-{name:"الحيوانات",icon:"🦁",explain:"دوس على الحيوان اللي شبه اللي فوق",pool:[["🦁","🐘","🐱","🐶"],["🐰","🐻","🐼","🦊"],["🐢","🐍","🐳","🦋"],["🐔","🦆","🐴","🐄"],["🦒","🐒","🦓","🐯"]]},
-{name:"الفواكه",icon:"🍎",explain:"دوس على الفاكهة اللي شبه اللي فوق",pool:[["🍎","🍌","🍓","🍇"],["🍊","🥭","🍑","🍒"],["🍉","🍍","🥝","🍋"],["🍏","🍐","🍈","🍅"],["🥥","🥑","🍆","🥕"]]},
-{name:"الألوان",icon:"🎨",explain:"دوس على اللون الصح",pool:[["🔴","🔵","🟢","🟡"],["🟣","🟠","⚪","⚫"],["🟤","🔴","🔵","🟢"],["🟡","🟣","🔴","🔵"],["🟢","🟡","🟠","🔴"]]},
-{name:"الأشكال",icon:"⭐",explain:"دوس على الشكل اللي شبه اللي فوق",pool:[["⭐","🔺","🟦","🟢"],["❤️","⭐","🔷","🟧"],["🟪","⭐","🔶","⬛"],["🔵","🟨","⭐","🟫"],["🟩","⭐","🔻","🟥"]]},
-{name:"الذاكرة",icon:"🧠",explain:"افتكر ودوس على نفس الشكل",pool:[["🧠","👀","👂","👃"],["🎯","🧩","🎲","🎮"],["💎","👑","🏆","🎁"],["🧸","🚀","🛸","👽"],["🐙","🦄","🐲","🦖"]]},
-{name:"الفضاء",icon:"🚀",explain:"دوس على حاجة الفضاء الصح",pool:[["🚀","🛸","🪐","🌙"],["🌟","☄️","🛰️","🔭"],["👽","👾","🤖","🦾"],["🌍","🌎","🌏","🌑"],["🛸","🚀","🌙","⭐"]]},
-{name:"الكواكب",icon:"🪐",explain:"دوس على الكوكب الصح",pool:[["🪐","🌍","🌕","☀️"],["🌑","🪐","🌎","⭐"],["🌍","🪐","🌙","🌟"],["☀️","🌍","🪐","🌑"],["🌕","🪐","🌍","🌙"]]},
-{name:"النجوم",icon:"🌟",explain:"دوس على النجمة الصح",pool:[["🌟","⭐","✨","💫"],["⭐","🌟","🌠","🎇"],["✨","🌟","⭐","💥"],["🌟","💫","⭐","✨"],["⭐","🌟","✨","🌠"]]},
-{name:"الصواريخ",icon:"🚀",explain:"دوس على الصاروخ الصح",pool:[["🚀","✈️","🛰️","🛸"],["🚀","🚁","🛩️","🎯"],["✈️","🚀","🛰️","🛸"],["🚀","🛸","✈️","🚁"],["🛰️","🚀","✈️","🛸"]]},
-{name:"الكائنات",icon:"👽",explain:"دوس على الكائن الفضائي الصح",pool:[["👽","👾","🤖","👻"],["👾","👽","🦾","👀"],["👽","🤖","👾","🦿"],["👻","👽","👾","🤖"],["🤖","👽","👾","👻"]]},
-{name:"الأبطال",icon:"🏆",explain:"دوس على البطل الصح",pool:[["🏆","🥇","🥈","🥉"],["👑","🏆","💎","🎖️"],["🏅","🏆","👑","🥇"],["🦸","🏆","🥇","👑"],["🏆","🥇","🎖️","👑"]]},
-{name:"المغامرة",icon:"🗺️",explain:"دوس على حاجة المغامرة الصح",pool:[["🗺️","🧭","🎒","🏕️"],["🏔️","🗺️","🧭","🔦"],["🗺️","🏕️","🧭","🎒"],["🔦","🗺️","🏔️","🧭"],["🎒","🗺️","🏕️","🧭"]]},
-{name:"الكنز",icon:"💎",explain:"دوس على الكنز الصح",pool:[["💎","💰","👑","🏆"],["💰","💎","🪙","💳"],["👑","💎","💰","🪙"],["💎","👑","💰","🏆"],["🪙","💎","💰","👑"]]},
-{name:"الألغاز",icon:"🧩",explain:"حل اللغز ودوس على الصح",pool:[["🧩","🎯","🎲","🧠"],["🧩","🧠","🎯","🎮"],["🎯","🧩","🎲","🧠"],["🧠","🧩","🎯","🎲"],["🎲","🧩","🧠","🎯"]]},
-{name:"الرياضيات",icon:"➕",explain:"حل ودوس على الرقم الصح",pool:[["1","2","3","4"],["2","3","4","5"],["3","4","5","6"],["4","5","6","7"],["5","6","7","8"]]},
-{name:"الصحون الطائرة",icon:"🛸",explain:"دوس على الصحن الطائر الصح",pool:[["🛸","🚀","🛰️","✈️"],["🛸","🚁","✈️","🚀"],["🚀","🛸","🛰️","✈️"],["🛸","🛰️","🚀","🚁"],["✈️","🛸","🚀","🛰️"]]},
-{name:"المريخ",icon:"🔴",explain:"دوس على حاجة المريخ الصح",pool:[["🔴","🟠","🟡","🟤"],["🔴","🌑","🌍","🪐"],["🟠","🔴","🌕","☀️"],["🔴","🟤","🟠","🟡"],["🌕","🔴","🟠","🟤"]]},
-{name:"القمر",icon:"🌙",explain:"دوس على القمر الصح",pool:[["🌙","🌑","🌕","⭐"],["🌙","☀️","🌟","🌍"],["🌕","🌙","🌑","⭐"],["🌙","🌑","🌟","🌕"],["☀️","🌙","🌑","🌕"]]}
-];
-var games=[];
-for(var i=0;i<143;i++){var c=cats[i%cats.length];games.push({name:"لعبة "+c.name,icon:c.icon,cat:c,explain:c.explain})}
-function render(list){var h="";for(var k=0;k<list.length;k++){var g=list[k];var idx=games.indexOf(g);h+='<div class="alien" onclick="openGame('+idx+')"><div class="forehead"><b>أحمد عبد العزيز</b><span>Ahmed TV</span></div><div class="eyes"><div class="eye"><div class="name">'+g.name+'</div></div><div class="eye r"><div class="icon">'+g.icon+'</div></div></div><div class="mouth"></div><div class="explain">'+g.explain+'</div></div>'}document.getElementById("grid").innerHTML=h}
-var cur=null,score=0,qi=0,curQ=null;
-function openGame(idx){cur=games[idx];score=0;qi=0;startGame();document.getElementById('gameBox').classList.add('show')}
-function startGame(){score=0;qi=0;document.getElementById('againBtn').style.display='none';nextQ()}
-function nextQ(){
-if(qi>=5){document.getElementById('gQ').textContent=score>=4?"كسبت يا بطل 🏆👏":"خلصت! حاول تاني 👽";document.getElementById('gOpts').innerHTML="";document.getElementById('gTarget').textContent=score>=4?"🏆":"👽";document.getElementById('nextBtn').style.display='none';document.getElementById('againBtn').style.display='inline-block';document.getElementById('gScore').textContent="النقط: "+score+" من 5";return}
-var pool=cur.cat.pool;var set=pool[qi%pool.length];curQ=set[0];document.getElementById('gTitle').textContent=cur.name+" - "+cur.explain;document.getElementById('gTarget').textContent=cur.icon;document.getElementById('gScore').textContent="النقط: "+score+" - السؤال "+(qi+1)+" من 5";document.getElementById('gQ').textContent="دوس على: "+curQ;document.getElementById('gMsg').textContent="";document.getElementById('nextBtn').style.display='none';var opts=set.slice().sort(()=>Math.random()-0.5);document.getElementById('gOpts').innerHTML=opts.map(o=>'<button onclick="checkAns(\''+o+'\')">'+o+'</button>').join('')}
-function checkAns(o){if(o==curQ){score++;document.getElementById('gMsg').textContent="صح برافو 👏"}else{document.getElementById('gMsg').textContent="غلط - الصح هو "+curQ}document.getElementById('gScore').textContent="النقط: "+score+" - السؤال "+(qi+1)+" من 5";qi++;document.getElementById('nextBtn').style.display='inline-block'}
-render(games);
-document.getElementById("q").oninput=function(){var v=this.value;render(games.filter(function(g){return g.name.indexOf(v)>-1}))};
-</script>
-</body>
-</html>
+function enterSite(){var s=document.getElementById('splash');if(s)s.style.display='none';}
+setTimeout(function(){var s=document.getElementById('splash');if(s)s.style.display='none'},3000);
+var a1=new Audio('sounds/ahla.mp3');var a2=new Audio('sounds/ebda.mp3');
+function playVoice(){try{a1.play().then(function(){a1.onended=function(){a2.play();};}).catch(function(){});}catch(e){}}
+playVoice();
+document.addEventListener('click',function(){playVoice();},{once:true});
+document.addEventListener('touchstart',function(){playVoice();},{once:true});
+</script></body></html>
